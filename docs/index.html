@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>원스휴먼 공지 번역</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #0e1013;
+    --panel: #161a1f;
+    --panel-2: #1c2128;
+    --line: #262c34;
+    --text: #e6e8eb;
+    --muted: #8b939e;
+    --accent: #3fd0c9;       /* 스타더스트 청록 */
+    --update: #6aa8ff;
+    --event: #ffb547;
+    --other: #b48cff;
+    --new: #ff5d6c;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px 64px; }
+
+  header { padding: 36px 0 18px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .status { color: var(--muted); font-size: 13px; }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); padding: 10px 0; margin-bottom: 8px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line);
+  }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab {
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+    padding: 6px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .tab[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); font-weight: 600; }
+  .tab .n { opacity: .6; margin-left: 4px; font-size: 12px; }
+  .search {
+    margin-left: auto; flex: 1 1 180px; max-width: 260px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px;
+  }
+  .search:focus, .tab:focus-visible, .post summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .post { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .post[open] { border-color: #333b45; }
+  .post summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid; gap: 4px; }
+  .post summary::-webkit-details-marker { display: none; }
+  .meta { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .badge { font-weight: 700; font-size: 12px; padding: 1px 8px; border-radius: 6px; background: var(--panel-2); }
+  .badge.c-업데이트 { color: var(--update); }
+  .badge.c-이벤트 { color: var(--event); }
+  .badge.c-other { color: var(--other); }
+  .new { color: var(--new); font-weight: 700; font-size: 11px; letter-spacing: .04em; }
+  .title { font-size: 16.5px; font-weight: 650; letter-spacing: -0.01em; }
+  .preview { color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .post[open] .preview { display: none; }
+
+  .body { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+  .md { padding-top: 12px; word-break: keep-all; overflow-wrap: anywhere; }
+  .md h3, .md h4, .md h5 { margin: 18px 0 6px; line-height: 1.4; }
+  .md h3 { font-size: 18px; } .md h4 { font-size: 16px; } .md h5 { font-size: 15px; }
+  .md p { margin: 6px 0; }
+  .md ul { margin: 4px 0; padding-left: 20px; }
+  .md li { margin: 2px 0; }
+  .md blockquote { margin: 8px 0; padding: 2px 12px; border-left: 3px solid var(--line); color: #c3c8cf; }
+  .md small { color: var(--muted); font-size: 12.5px; display: block; }
+  .md pre { background: #0a0c0e; border: 1px solid var(--line); padding: 10px 12px; border-radius: 8px; overflow-x: auto; }
+  .md code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+  .md .spoiler { background: #333; color: transparent; border-radius: 3px; cursor: pointer; }
+  .md .spoiler.shown { color: inherit; background: var(--panel-2); }
+  .md .emoji { width: 20px; height: 20px; vertical-align: -4px; }
+  .md .mention { color: #a9b6ff; background: rgba(88,101,242,.15); padding: 0 3px; border-radius: 3px; }
+  .redeem {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace; font-weight: 700; color: var(--accent);
+    background: rgba(63,208,201,.1); border: 1px dashed rgba(63,208,201,.5);
+    padding: 0 6px; border-radius: 5px; cursor: copy;
+  }
+  .imgs { display: grid; gap: 8px; margin-top: 12px; }
+  .imgs img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
+
+  .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .btn {
+    font: inherit; font-size: 13px; color: var(--text); background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { border-color: #3a424d; }
+  .orig { display: none; margin-top: 12px; padding: 4px 14px 10px; background: #12151a; border-radius: 8px; border: 1px solid var(--line); }
+  .orig.shown { display: block; }
+  .orig .label { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  .empty { color: var(--muted); text-align: center; padding: 60px 0; }
+  .more { display: block; margin: 16px auto 0; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    opacity: 0; transition: .2s; pointer-events: none;
+  }
+  .toast.on { opacity: 1; transform: translateX(-50%); }
+  footer { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>원스휴먼 <span>공지 번역</span></h1>
+      <div class="status" id="status">불러오는 중…</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" id="tabs" role="group" aria-label="분류"></div>
+    <input class="search" id="q" type="search" placeholder="검색 (한국어·영어)" aria-label="검색">
+  </div>
+
+  <main class="list" id="list"></main>
+  <button class="btn more" id="more" hidden>더 보기</button>
+
+  <footer>디스코드 공식 공지를 DeepL로 자동 번역했어요. 정확한 내용은 원문을 확인하세요.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const PAGE = 20;
+let posts = [], cat = "전체", query = "", shown = PAGE;
+const KNOWN = ["업데이트", "이벤트"];
+
+// ---------- markdown (Discord 스타일) ----------
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const CODE_RE = /\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{6,}\b/g;
+
+function inline(s) {
+  const keep = [];
+  const stash = h => { keep.push(h); return `\u0000${keep.length - 1}\u0001`; };
+  s = s.replace(/`([^`]+)`/g, (_, c) => stash(`<code>${c}</code>`));
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, t, u) => stash(`<a href="${u}" target="_blank" rel="noopener">${t}</a>`));
+  s = s.replace(/https?:\/\/[^\s<]+[^\s<.,)!?'"]/g, u => stash(`<a href="${u}" target="_blank" rel="noopener">${u}</a>`));
+  s = s.replace(/&lt;(a?):(\w+):(\d+)&gt;/g, (_, a, n, id) => stash(`<img class="emoji" alt=":${n}:" src="https://cdn.discordapp.com/emojis/${id}.${a ? "gif" : "webp"}?size=40">`));
+  s = s.replace(/&lt;t:(\d+)(?::([tTdDfFR]))?&gt;/g, (_, t, f) => stash(`<b>${fmtStamp(+t, f)}</b>`));
+  s = s.replace(/&lt;@&amp;\d+&gt;/g, () => stash(`<span class="mention">@공지 알림</span>`));
+  s = s.replace(/&lt;@!?\d+&gt;/g, () => stash(`<span class="mention">@사용자</span>`));
+  s = s.replace(/&lt;#\d+&gt;/g, () => stash(`<span class="mention">#채널</span>`));
+  s = s.replace(CODE_RE, c => stash(`<span class="redeem" title="클릭해서 복사" data-copy="${c}">${c}</span>`));
+  s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+       .replace(/__(.+?)__/g, "<u>$1</u>")
+       .replace(/~~(.+?)~~/g, "<s>$1</s>")
+       .replace(/\|\|(.+?)\|\|/g, '<span class="spoiler">$1</span>')
+       .replace(/(^|[^\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])/g, "$1<em>$2</em>");
+  return s.replace(/\u0000(\d+)\u0001/g, (_, i) => keep[+i]);
+}
+
+function md(src) {
+  const out = []; let list = false;
+  const close = () => { if (list) { out.push("</ul>"); list = false; } };
+  const blocks = esc(src || "").split(/```(?:\w+\n)?/);
+  blocks.forEach((b, bi) => {
+    if (bi % 2) { close(); out.push(`<pre><code>${b.replace(/\n$/, "")}</code></pre>`); return; }
+    for (const raw of b.split("\n")) {
+      const line = raw.trimEnd();
+      let m;
+      if (!line.trim()) { close(); continue; }
+      if ((m = line.match(/^\s*[-*•]\s+(.*)/))) { if (!list) { out.push("<ul>"); list = true; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+      close();
+      if ((m = line.match(/^(#{1,3})\s+(.*)/))) out.push(`<h${m[1].length + 2}>${inline(m[2])}</h${m[1].length + 2}>`);
+      else if ((m = line.match(/^-#\s+(.*)/))) out.push(`<small>${inline(m[1])}</small>`);
+      else if ((m = line.match(/^&gt;{1,3}\s?(.*)/))) out.push(`<blockquote>${inline(m[1])}</blockquote>`);
+      else out.push(`<p>${inline(line)}</p>`);
+    }
+  });
+  close();
+  return out.join("");
+}
+
+function plain(src) {
+  return (src || "").replace(/```[\s\S]*?```/g, " ").replace(/<a?:\w+:\d+>|<[@#][!&]?\d+>|<t:\d+(:\w)?>/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/https?:\/\/\S+/g, "")
+    .replace(/^\s*(#{1,3}|-#|>+|[-*•])\s+/gm, "").replace(/[*_~|`]/g, "").trim();
+}
+
+function titleOf(p) {
+  const lines = plain(p.ko || p.source).split("\n").map(s => s.trim()).filter(s => /[\p{L}\p{N}]/u.test(s));
+  const t = lines[0] || "(제목 없음)";
+  return { title: t.length > 80 ? t.slice(0, 78) + "…" : t, rest: lines.slice(1).join(" ") };
+}
+
+// ---------- time ----------
+const kst = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" });
+const kstDay = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short" });
+const kstTime = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" });
+function fmtStamp(sec, f) {
+  const d = new Date(sec * 1000);
+  if (f === "R") return rel(d) + ` (${kst.format(d)})`;
+  if (f === "t" || f === "T") return kstTime.format(d) + " (한국시간)";
+  if (f === "d" || f === "D") return kstDay.format(d);
+  return kst.format(d) + " (한국시간)";
+}
+function rel(d) {
+  const s = (Date.now() - d) / 1000, a = Math.abs(s), fut = s < 0;
+  const v = a < 60 ? "방금" : a < 3600 ? `${Math.floor(a / 60)}분` : a < 86400 ? `${Math.floor(a / 3600)}시간` : a < 86400 * 30 ? `${Math.floor(a / 86400)}일` : null;
+  if (!v) return kstDay.format(d);
+  return v === "방금" ? v : v + (fut ? " 후" : " 전");
+}
+
+// ---------- render ----------
+function render() {
+  const cats = ["전체", ...KNOWN.filter(c => posts.some(p => p.category === c)), ...[...new Set(posts.map(p => p.category))].filter(c => !KNOWN.includes(c))];
+  $("#tabs").innerHTML = cats.map(c => {
+    const n = c === "전체" ? posts.length : posts.filter(p => p.category === c).length;
+    return `<button class="tab" aria-pressed="${c === cat}" data-cat="${esc(c)}">${esc(c)}<span class="n">${n}</span></button>`;
+  }).join("");
+
+  const q = query.toLowerCase();
+  const list = posts.filter(p => (cat === "전체" || p.category === cat) && (!q || (p.ko + "\n" + p.source).toLowerCase().includes(q)));
+  if (!list.length) {
+    $("#list").innerHTML = `<div class="empty">${posts.length ? "검색 결과가 없어요." : "아직 가져온 공지가 없어요. 첫 실행이 끝나면 여기에 표시돼요."}</div>`;
+    $("#more").hidden = true; return;
+  }
+  $("#list").innerHTML = list.slice(0, shown).map(p => {
+    const d = new Date(p.timestamp), { title, rest } = titleOf(p);
+    const isNew = Date.now() - d < 86400000;
+    const cls = KNOWN.includes(p.category) ? `c-${p.category}` : "c-other";
+    const imgs = (p.images || []).map(u => `<img loading="lazy" src="${esc(u)}" alt="">`).join("");
+    return `<details class="post" id="p${p.id}">
+      <summary>
+        <div class="meta"><span class="badge ${cls}">${esc(p.category)}</span>
+          <time datetime="${p.timestamp}" title="${kst.format(d)}">${rel(d)}</time>
+          ${p.edited ? "<span>· 수정됨</span>" : ""}${isNew ? '<span class="new">NEW</span>' : ""}</div>
+        <div class="title">${inline(esc(title))}</div>
+        ${rest ? `<div class="preview">${esc(rest)}</div>` : ""}
+      </summary>
+      <div class="body">
+        <div class="md">${md(p.ko || p.source)}</div>
+        ${imgs ? `<div class="imgs">${imgs}</div>` : ""}
+        <div class="actions">
+          <button class="btn" data-orig="${p.id}">원문 보기</button>
+          <a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">디스코드에서 열기</a>
+          <button class="btn" data-share="${p.id}">링크 복사</button>
+        </div>
+        <div class="orig" id="o${p.id}"><div class="label">원문 (English) · ${kst.format(d)}</div><div class="md">${md(p.source)}</div></div>
+      </div>
+    </details>`;
+  }).join("");
+  $("#more").hidden = list.length <= shown;
+}
+
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1400); }
+async function copy(text, msg) { try { await navigator.clipboard.writeText(text); toast(msg); } catch { prompt("복사하세요", text); } }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-cat],[data-orig],[data-share],.redeem,.spoiler");
+  if (!t) return;
+  if (t.dataset.cat) { cat = t.dataset.cat; shown = PAGE; render(); }
+  else if (t.dataset.orig) { const o = $("#o" + t.dataset.orig); o.classList.toggle("shown"); t.textContent = o.classList.contains("shown") ? "원문 닫기" : "원문 보기"; }
+  else if (t.dataset.share) copy(location.href.split("#")[0] + "#p" + t.dataset.share, "링크를 복사했어요");
+  else if (t.classList.contains("redeem")) { e.preventDefault(); copy(t.dataset.copy, `${t.dataset.copy} 복사됨`); }
+  else if (t.classList.contains("spoiler")) { e.preventDefault(); t.classList.add("shown"); }
+});
+$("#q").addEventListener("input", e => { query = e.target.value.trim(); shown = PAGE; render(); });
+$("#more").addEventListener("click", () => { shown += PAGE; render(); });
+
+async function load() {
+  try {
+    const [d, s] = await Promise.all([
+      fetch("data/posts.json?" + Date.now()).then(r => r.json()),
+      fetch("data/status.json?" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+    ]);
+    const sig = JSON.stringify((d.posts || []).map(p => p.id + (p.edited || "")));
+    if (sig !== load.sig) { load.sig = sig; posts = d.posts || []; render(); }
+    $("#status").textContent = s?.checked ? `마지막 확인 ${rel(new Date(s.checked))}` : "";
+    if (!load.done && (load.done = true) && location.hash.startsWith("#p")) { const el = document.querySelector(location.hash); if (el) { el.open = true; el.scrollIntoView(); } }
+  } catch (err) {
+    $("#status").textContent = "";
+    $("#list").innerHTML = `<div class="empty">데이터를 불러오지 못했어요.</div>`;
+  }
+}
+load();
+setInterval(load, 5 * 60 * 1000); // 열어 두면 5분마다 새로고침
+</script>
+</body>
+</html>
