@@ -474,6 +474,10 @@ def main():
         guild = info.get("guild_id", "@me")
         log(f"#{info.get('name', cid)} ({ch.get('category', '')}) 확인 중")
         msgs = discord.get(f"/channels/{cid}/messages", limit=min(fetch_limit, 100))
+        empty = sum(1 for m in msgs if not message_text(m) and not message_images(m))
+        log(f"  메시지 {len(msgs)}개 (내용을 읽을 수 없는 것 {empty}개)")
+        if msgs and empty == len(msgs):
+            log("  ⚠ 메시지 내용이 전부 비어 있어요. 개발자 포털 Bot 메뉴에서 MESSAGE CONTENT INTENT 를 켜 주세요.")
         for msg in reversed(msgs):  # 오래된 것부터
             if msg.get("type") not in (0, 19, 20):
                 continue
