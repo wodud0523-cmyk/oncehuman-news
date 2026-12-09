@@ -72,8 +72,17 @@ class Discord:
         raise RuntimeError("디스코드 요청이 계속 제한됨")
 
 
+def unwrap(msg):
+    """디스코드 '전달(Forward)'된 메시지면 원본 메시지 내용을 꺼냄."""
+    snaps = msg.get("message_snapshots") or []
+    if snaps and snaps[0].get("message"):
+        return snaps[0]["message"]
+    return msg
+
+
 def message_text(msg):
     """본문 + 임베드를 하나의 마크다운 텍스트로."""
+    msg = unwrap(msg)
     parts = []
     if msg.get("content"):
         parts.append(msg["content"])
@@ -90,6 +99,7 @@ def message_text(msg):
 
 
 def message_images(msg):
+    msg = unwrap(msg)
     urls = []
     for a in msg.get("attachments", []):
         if (a.get("content_type") or "").startswith("image/"):
@@ -180,29 +190,63 @@ def from_xml(t):
     return t.replace("\ue002", "").replace("\ue003", "")
 
 
-class Translator:
+def load_glossary_rows():
+    rows = []
+    if GLOSSARY_PATH.exists():
+        for line in GLOSSARY_PATH.read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.startswith("#") or "\t" not in line:
+                continue
+            src, dst = line.split("\t", 1)
+            if src.strip() and dst.strip():
+                rows.append((src.strip(), dst.strip()))
+    return rows
+
+
+class QuotaExceeded(Exception):
+    """이 번역기는 한도를 다 썼음 → 다음 번역기로 넘어감"""
+
+
+class TryLater(Exception):
+    """잠깐 막힘 (분당/일일 요청 제한) → 이번 실행은 여기까지, 다음 실행에서 이어서"""
+
+
+# ---------------------------------------------------------------- DeepL
+class DeepL:
+    name = "deepl"
+
     def __init__(self, key, state):
-        self.key = key
         self.base = "https://api-free.deepl.com" if key.endswith(":fx") else "https://api.deepl.com"
         self.s = requests.Session()
         self.s.headers["Authorization"] = f"DeepL-Auth-Key {key}"
         self.state = state
         self.glossary_id = None
         self.chars = 0
+        self.usage = None
+
+    def check_usage(self):
+        """남은 글자 수 확인. 이미 다 썼으면 False."""
+        try:
+            r = self.s.get(f"{self.base}/v2/usage", timeout=30)
+            if r.status_code == 403:
+                log("DeepL 키가 올바르지 않아서 DeepL은 건너뜁니다.")
+                return False
+            r.raise_for_status()
+            u = r.json()
+            used, limit = u.get("character_count", 0), u.get("character_limit", 0)
+            self.usage = {"used": used, "limit": limit}
+            log(f"DeepL 사용량: {used:,} / {limit:,}자")
+            if limit and used >= limit - 200:
+                log("DeepL 한도를 다 써서 다음 번역기로 넘어갑니다.")
+                return False
+        except requests.RequestException as ex:
+            log(f"DeepL 사용량 확인 실패 ({ex}), 그대로 시도합니다.")
+        return True
 
     def ensure_glossary(self):
-        if not GLOSSARY_PATH.exists():
-            return
-        rows = []
-        for line in GLOSSARY_PATH.read_text(encoding="utf-8").splitlines():
-            if not line.strip() or line.startswith("#") or "\t" not in line:
-                continue
-            src, dst = line.split("\t", 1)
-            if src.strip() and dst.strip():
-                rows.append(f"{src.strip()}\t{dst.strip()}")
+        rows = load_glossary_rows()
         if not rows:
             return
-        entries = "\n".join(rows)
+        entries = "\n".join(f"{a}\t{b}" for a, b in rows)
         digest = hashlib.sha256(entries.encode()).hexdigest()[:16]
         g = self.state.get("glossary") or {}
         if g.get("hash") == digest and g.get("id"):
@@ -219,9 +263,9 @@ class Translator:
         if r.ok:
             self.glossary_id = r.json()["glossary_id"]
             self.state["glossary"] = {"hash": digest, "id": self.glossary_id}
-            log(f"용어집 갱신 ({len(rows)}개 항목)")
+            log(f"DeepL 용어집 갱신 ({len(rows)}개 항목)")
         else:
-            log(f"용어집 생성 실패, 용어집 없이 번역합니다: {r.status_code} {r.text[:200]}")
+            log(f"DeepL 용어집 생성 실패, 용어집 없이 번역합니다: {r.status_code} {r.text[:200]}")
 
     def _call(self, texts):
         body = {
@@ -238,11 +282,11 @@ class Translator:
             if r.status_code == 456:
                 raise QuotaExceeded()
             if r.status_code == 403:
-                raise SystemExit("DeepL 키가 올바르지 않습니다 (403).")
+                raise QuotaExceeded()  # 키 문제 → 다음 번역기로
             r.raise_for_status()
             self.chars += sum(len(t) for t in texts)
             return [t["text"] for t in r.json()["translations"]]
-        raise RuntimeError("DeepL 요청이 계속 제한됨")
+        raise TryLater()
 
     def translate_markdown(self, text):
         lines = text.split("\n")
@@ -268,8 +312,137 @@ class Translator:
         return "\n".join(out)
 
 
-class QuotaExceeded(Exception):
-    pass
+# ---------------------------------------------------------------- Gemini
+GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
+GEMINI_PROMPT = """You translate official announcements of the game "Once Human" from a Discord server into natural Korean for Korean players.
+
+Rules:
+- Output ONLY the Korean translation. No explanations, no quotes around it.
+- Keep the Discord markdown and the line structure exactly: same line breaks, headings (#), lists (-), bold (**), italics (*), -# small text, > quotes.
+- Tokens like ⟦0⟧, ⟦1⟧ are placeholders for links, codes, emoji and timestamps. Copy every placeholder unchanged, in a sensible position.
+- Use the polite announcement style used in Korean game notices (합니다/됩니다 체).
+- Keep item, weapon and event names that have no Korean entry below in English.
+- Always use these official Korean terms:
+{glossary}"""
+
+
+class Gemini:
+    name = "gemini"
+
+    def __init__(self, key, model=None):
+        self.s = requests.Session()
+        self.s.headers["x-goog-api-key"] = key
+        self.model = model or self.pick_model()
+        self.chars = 0
+        rows = load_glossary_rows()
+        self.prompt = GEMINI_PROMPT.format(glossary="\n".join(f"  {a} → {b}" for a, b in rows) or "  (none)")
+        log(f"Gemini 모델: {self.model}")
+
+    def pick_model(self):
+        """무료로 쓸 수 있는 가벼운 모델(Flash-Lite → Flash)을 자동으로 고름."""
+        r = self.s.get(f"{GEMINI_API}/models", params={"pageSize": 200}, timeout=30)
+        if r.status_code in (400, 401, 403):
+            raise SystemExit(f"Gemini 키가 올바르지 않습니다 ({r.status_code}).")
+        r.raise_for_status()
+        names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
+                 if "generateContent" in m.get("supportedGenerationMethods", [])]
+
+        def ver(n):
+            return [int(x) for x in re.findall(r"\d+", n.split("-")[1])] if "-" in n else [0]
+
+        for want in ("flash-lite", "flash"):
+            cands = [n for n in names if n.startswith("gemini-") and n.endswith(want)]
+            if not cands:
+                cands = [n for n in names if n.startswith("gemini-") and want in n
+                         and not re.search(r"preview|exp|tts|image|live|audio", n)]
+            if cands:
+                return sorted(cands, key=ver)[-1]
+        raise SystemExit("쓸 수 있는 Gemini 모델을 찾지 못했어요. config.json 에 gemini_model 을 직접 적어 주세요.")
+
+    def translate_markdown(self, text):
+        keep = []
+
+        def stash(m):
+            keep.append(m.group(0))
+            return f"⟦{len(keep) - 1}⟧"
+
+        masked = PROTECT_RE.sub(stash, text)
+        body = {
+            "systemInstruction": {"parts": [{"text": self.prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": masked}]}],
+            "generationConfig": {"temperature": 0.2},
+        }
+        for attempt in range(3):
+            r = self.s.post(f"{GEMINI_API}/models/{self.model}:generateContent", json=body, timeout=120)
+            if r.status_code == 429:
+                msg = r.text
+                if "PerDay" in msg or "per day" in msg.lower():
+                    log("Gemini 오늘 무료 요청 한도를 다 썼어요. 내일 이어서 번역합니다.")
+                    raise TryLater()
+                wait = re.search(r'"retryDelay":\s*"(\d+)', msg)
+                wait = min(int(wait.group(1)) if wait else 30, 65)
+                log(f"  Gemini 분당 제한, {wait}초 대기")
+                time.sleep(wait + 1)
+                continue
+            if r.status_code >= 500:
+                time.sleep(10)
+                continue
+            if r.status_code in (400, 401, 403):
+                raise SystemExit(f"Gemini 요청 실패 ({r.status_code}): {r.text[:300]}")
+            r.raise_for_status()
+            cand = (r.json().get("candidates") or [{}])[0]
+            out = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", [])).strip()
+            missing = [i for i in range(len(keep)) if f"⟦{i}⟧" not in out]
+            if not out or (missing and attempt < 2):
+                log(f"  Gemini 결과가 불완전해서 다시 시도 (빠진 토큰 {len(missing)}개)")
+                continue
+            for i in missing:  # 끝까지 빠진 링크/코드는 맨 아래에 붙여서 잃지 않게
+                out += f"\n{keep[i]}"
+            self.chars += len(text)
+            return re.sub(r"⟦(\d+)⟧", lambda m: keep[int(m.group(1))], out)
+        raise TryLater()
+
+
+# ---------------------------------------------------------------- chain
+class Translators:
+    """DeepL 먼저, 한도가 끝나면 Gemini."""
+
+    def __init__(self, state, config):
+        self.engines = []
+        self.deepl = None
+        dk = os.environ.get("DEEPL_API_KEY", "").strip()
+        gk = os.environ.get("GEMINI_API_KEY", "").strip()
+        if dk:
+            d = DeepL(dk, state)
+            self.deepl = d
+            if d.check_usage():
+                d.ensure_glossary()
+                self.engines.append(d)
+        self._gemini_key = gk
+        self._gemini_model = config.get("gemini_model") or None
+        if not dk and not gk:
+            raise SystemExit("DEEPL_API_KEY 또는 GEMINI_API_KEY 중 하나는 설정해야 해요.")
+
+    def _add_gemini(self):
+        if self._gemini_key and not any(e.name == "gemini" for e in self.engines):
+            self.engines.append(Gemini(self._gemini_key, self._gemini_model))
+            return True
+        return False
+
+    def translate(self, text):
+        while True:
+            if not self.engines and not self._add_gemini():
+                raise TryLater()
+            eng = self.engines[0]
+            try:
+                return eng.translate_markdown(text), eng.name
+            except QuotaExceeded:
+                log(f"{eng.name} 한도 소진 → 다음 번역기로")
+                self.engines.pop(0)
+
+    def summary(self):
+        return {"deepl": self.deepl.usage if self.deepl else None,
+                "gemini": bool(self._gemini_key)}
 
 
 # ---------------------------------------------------------------- main
@@ -282,65 +455,76 @@ def main():
         raise SystemExit("config.json 의 채널 ID가 비어 있습니다 (숫자 ID를 넣어 주세요).")
 
     token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
-    key = os.environ.get("DEEPL_API_KEY", "").strip()
     if not token:
         raise SystemExit("DISCORD_BOT_TOKEN 이 설정되지 않았습니다.")
-    if not key:
-        raise SystemExit("DEEPL_API_KEY 가 설정되지 않았습니다.")
 
     state = load_json(STATE_PATH, {})
     posts = {p["id"]: p for p in load_json(POSTS_PATH, {"posts": []})["posts"]}
     discord = Discord(token)
-    tr = Translator(key, state)
-    tr.ensure_glossary()
+    tr = Translators(state, config)
 
     fetch_limit = int(config.get("fetch_limit", 30))
-    changed = 0
-    try:
-        for ch in channels:
-            cid = str(ch["id"])
-            info = discord.get(f"/channels/{cid}")
-            guild = info.get("guild_id", "@me")
-            log(f"#{info.get('name', cid)} ({ch.get('category', '')}) 확인 중")
-            msgs = discord.get(f"/channels/{cid}/messages", limit=min(fetch_limit, 100))
-            for msg in reversed(msgs):  # 오래된 것부터
-                if msg.get("type") not in (0, 19, 20):  # 일반/답장/명령 결과만
-                    continue
-                text = message_text(msg)
-                images = message_images(msg)
-                if not text and not images:
-                    continue
-                old = posts.get(msg["id"])
-                edited = msg.get("edited_timestamp")
-                if old and old.get("edited") == edited and old.get("source") == text:
-                    continue
-                log(f"  번역: {msg['id']} {text[:50]!r}")
-                ko = tr.translate_markdown(text) if text else ""
-                author = msg.get("author", {})
-                posts[msg["id"]] = {
-                    "id": msg["id"],
-                    "category": ch.get("category", "공지"),
-                    "channel": info.get("name", ""),
-                    "author": author.get("global_name") or author.get("username", ""),
-                    "timestamp": msg["timestamp"],
-                    "edited": edited,
-                    "source": text,
-                    "ko": ko,
-                    "images": [download_image(u, msg["id"], n) for n, u in enumerate(images)],
-                    "link": f"https://discord.com/channels/{guild}/{cid}/{msg['id']}",
-                }
-                changed += 1
-    except QuotaExceeded:
-        log("DeepL 월 무료 한도를 넘었습니다. 지금까지 번역한 것만 저장합니다.")
+    changed = pending = 0
+    stop = False
+    for ch in channels:
+        if stop:
+            break
+        cid = str(ch["id"])
+        info = discord.get(f"/channels/{cid}")
+        guild = info.get("guild_id", "@me")
+        log(f"#{info.get('name', cid)} ({ch.get('category', '')}) 확인 중")
+        msgs = discord.get(f"/channels/{cid}/messages", limit=min(fetch_limit, 100))
+        for msg in reversed(msgs):  # 오래된 것부터
+            if msg.get("type") not in (0, 19, 20):
+                continue
+            text = message_text(msg)
+            images = message_images(msg)
+            if not text and not images:
+                continue
+            old = posts.get(msg["id"])
+            orig = unwrap(msg)
+            edited = msg.get("edited_timestamp")
+            if old and old.get("edited") == edited and old.get("source") == text:
+                continue
+            if stop:
+                pending += 1
+                continue
+            log(f"  번역: {msg['id']} {text[:50]!r}")
+            try:
+                ko, engine = tr.translate(text) if text else ("", None)
+            except TryLater:
+                log("  번역기가 잠시 막혀서 나머지는 다음 실행에서 이어갑니다.")
+                stop = True
+                pending += 1
+                continue
+            author = msg.get("author", {})
+            posts[msg["id"]] = {
+                "id": msg["id"],
+                "category": ch.get("category", "공지"),
+                "channel": info.get("name", ""),
+                "author": author.get("global_name") or author.get("username", ""),
+                "forwarded": orig is not msg,
+                "timestamp": orig.get("timestamp") or msg["timestamp"],
+                "edited": edited,
+                "source": text,
+                "ko": ko,
+                "engine": engine,
+                "images": [download_image(u, msg["id"], n) for n, u in enumerate(images)],
+                "link": f"https://discord.com/channels/{guild}/{cid}/{msg['id']}",
+            }
+            changed += 1
 
     keep = int(config.get("keep", 500))
     ordered = sorted(posts.values(), key=lambda p: p["timestamp"], reverse=True)[:keep]
     save_json(POSTS_PATH, {"posts": ordered})
-    # 마지막 확인 시각 (커밋하지 않고 사이트에만 배포)
-    save_json(POSTS_PATH.parent / "status.json",
-              {"checked": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    save_json(POSTS_PATH.parent / "status.json", {
+        "checked": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "pending": pending,
+        **tr.summary(),
+    })
     save_json(STATE_PATH, state)
-    log(f"완료: 새 글/수정 {changed}건, 이번 실행 번역 {tr.chars:,}자")
+    used = ", ".join(f"{e.name} {e.chars:,}자" for e in tr.engines) or "없음"
+    log(f"완료: 새 글/수정 {changed}건, 대기 {pending}건, 번역량: {used}")
 
 
 if __name__ == "__main__":
