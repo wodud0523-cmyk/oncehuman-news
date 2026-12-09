@@ -181,6 +181,15 @@ def to_xml(text):
     return t
 
 
+def tidy_markdown(line):
+    """번역 후 어긋난 굵게(**) 표시 정리."""
+    line = re.sub(r"\*{4,}", "", line)
+    line = re.sub(r"\*\*\s+\*\*", " ", line)
+    if line.count("**") % 2:
+        line = line.replace("**", "")
+    return line
+
+
 def from_xml(t):
     t = re.sub(r"<x>(.*?)</x>", lambda m: "\ue002" + m.group(1) + "\ue003", t, flags=re.S)
     for tag, md in TAG_TO_MD.items():
@@ -308,7 +317,7 @@ class DeepL:
             batch = jobs[start:start + 40]
             results = self._call([j[2] for j in batch])
             for (i, prefix, _), res in zip(batch, results):
-                out[i] = prefix + from_xml(res)
+                out[i] = prefix + tidy_markdown(from_xml(res))
         return "\n".join(out)
 
 
