@@ -489,6 +489,7 @@ def main():
             log("  ⚠ 메시지 내용이 전부 비어 있어요. 개발자 포털 Bot 메뉴에서 MESSAGE CONTENT INTENT 를 켜 주세요.")
         for msg in reversed(msgs):  # 오래된 것부터
             if msg.get("type") not in (0, 19, 20):
+                log(f"  건너뜀(시스템 메시지 type={msg.get('type')}): {msg['id']} {message_text(msg)[:40]!r}")
                 continue
             text = message_text(msg)
             images = message_images(msg)
