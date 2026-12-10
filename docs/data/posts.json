@@ -1,6 +1,20 @@
 {
  "posts": [
   {
+   "id": "1580538142220619777",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢patch-notes",
+   "forwarded": false,
+   "timestamp": "2026-12-10T10:54:18.084000+00:00",
+   "edited": null,
+   "source": "# 3.2.2 Bug Fixes (December 10)\n\nDear Metas,\nIf you encounter any issues while playing, please contact us using the following methods:\nPC: ESC - Support & Feedback - Submit Suggestion\nMobile: Map left-side menu - Headphones icon at bottom right - Suggestions - Submit Suggestion\nIf you're offline, you can also report issues via our official email: oncehuman@global.netease.com. We'll investigate as soon as we receive your message.\nWe've been gathering community feedback and actively addressing your concerns.\n\nThe following issues have been fixed:\n1. Fixed an issue where completing certain Scenario Honor tasks (such as \"Deal a total of 50 million damage to Manibus\" and \"Kills: Deep Dreamers\") did not properly award credit toward the score, preventing players from completing Coating tasks.\nMetas who were unable to complete the tasks due to this issue will receive compensation via in-game mail. Please check your mailbox to claim it.\n2. [Mobile Only] Fixed an issue where using the [Cyan Ripple Mirage] coupe cosmetic could cause the game to crash.\n\nThe following issues are expected to be fixed by 02:00 PT. Actual completion time may vary:\n1. Fixed an issue where players on Custom Servers could not place furniture in certain situations.\n2. Fixed an issue where old Supplies Workbenches could not be dismantled in certain situations.\n3. [Console Only] Fixed an issue where the button could stop responding when depositing items into a Storage Crate in quick succession.\n\nOnce Human Development Team",
+   "ko": "# 3.2.2 버그 수정 (12월 10일)\n\n메타 여러분,\n게임을 플레이하는 동안 문제가 발생하면 다음 방법 중 하나를 통해 저희에게 문의해 주시기 바랍니다:\nPC: ESC - 지원 및 피드백 - 제안 제출\n모바일: 왼쪽 메뉴의 ‘지도’ - 오른쪽 하단의 헤드폰 아이콘 - 제안 - 제안 보내기\n인터넷에 접속할 수 없는 경우, 공식 이메일(oncehuman@global.netease.com)을 통해 문제를 신고하실 수도 있습니다. 메시지를 수신하는 대로 즉시 조사해 드리겠습니다.\n저희는 커뮤니티의 의견을 수렴해 왔으며, 여러분의 우려 사항에 적극적으로 대응해 왔습니다.\n\n다음과 같은 문제가 수정되었습니다:\n1. 특정 시나리오 명예 과제(예: “무한한 꿈에게 총 5천만 데미지를 입히기”, “처치: 딥 드림어”)를 완료해도 점수에 제대로 반영되지 않아, 플레이어가 코팅 과제를 완료하지 못하던 문제를 수정했습니다.\n이 문제로 인해 과제를 완료하지 못한 메타 여러분께는 게임 내 메일을 통해 보상이 지급될 예정입니다. 메일함을 확인하셔서 보상을 수령해 주시기 바랍니다.\n2. [모바일 전용] [시안 리플 미라지] 쿠페 외형 아이템을 사용할 때 게임이 강제 종료되는 현상을 수정했습니다.\n\n다음 문제들은 태평양 표준시(PT) 기준 오전 2시까지 해결될 예정입니다. 실제 완료 시간은 달라질 수 있습니다:\n1. 커스텀 서버에서 특정 상황에서 플레이어가 가구를 배치할 수 없던 문제를 수정했습니다.\n2. 특정 상황에서 구형 보급품 작업대를 해체할 수 없던 문제를 수정했습니다.\n3. [콘솔 전용] 아이템을 보관 상자에 빠르게 연속해서 넣을 때 버튼이 반응하지 않는 현상을 수정했습니다.\n\n원스휴먼 개발팀",
+   "engine": "deepl",
+   "images": [],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1580538142220619777"
+  },
+  {
    "id": "1580253403345588255",
    "category": "업데이트",
    "channel": "원스휴먼-업데이트",
