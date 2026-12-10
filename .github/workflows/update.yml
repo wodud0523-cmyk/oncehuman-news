@@ -2,7 +2,7 @@ name: 공지 번역 업데이트
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # 30분마다 (GitHub 사정으로 몇 분 늦을 수 있음)
+    - cron: "13,43 * * * *"   # 매시 13분, 43분 (정각·30분은 GitHub가 붐벼서 자주 밀리거나 빠짐)
   workflow_dispatch:          # Actions 탭에서 수동 실행 버튼
   push:
     branches: [main]
