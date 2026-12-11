@@ -1,6 +1,20 @@
 {
  "posts": [
   {
+   "id": "1580900631512621140",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢patch-notes",
+   "forwarded": false,
+   "timestamp": "2026-12-11T10:54:42.266000+00:00",
+   "edited": null,
+   "source": "# 3.2.2 Bug Fixes (December 11)\n\nDear Metas,\nIf you encounter any issues while playing, please contact us using the following methods:\nPC: ESC - Support & Feedback - Submit Suggestion\nMobile: Map left-side menu - Headphones icon at bottom right - Suggestions - Submit Suggestion\nIf you're offline, you can also report issues via our official email: oncehuman@global.netease.com. We'll investigate as soon as we receive your message.\nWe've been gathering community feedback and actively addressing your concerns.\n\nThe following issues have been fixed:\n1. Fixed an issue where the lighting conditions for Planter Boxes were displayed incorrectly in some cases.\n2. Fixed an issue where AoE damage boost skills incorrectly affected the Balloon Biomechanical in the [Deviation: Survive, Capture, Preserve] scenario.\n\nOnce Human Development Team",
+   "ko": "# 3.2.2 버그 수정 (12월 11일)\n\n메타 여러분,\n게임을 플레이하는 동안 문제가 발생하면 다음 방법을 통해 저희에게 연락해 주시기 바랍니다:\nPC: ESC - 지원 및 피드백 - 제안 제출\n모바일: 왼쪽 메뉴의 ‘지도’ - 오른쪽 하단의 헤드폰 아이콘 - 제안 - 제안 보내기\n인터넷에 접속할 수 없는 경우, 공식 이메일(oncehuman@global.netease.com)을 통해 문제를 신고하실 수도 있습니다. 메시지를 수신하는 대로 즉시 조사해 드리겠습니다.\n저희는 커뮤니티의 의견을 수렴해 왔으며, 여러분의 우려 사항에 적극적으로 대응해 왔습니다.\n\n다음과 같은 문제가 수정되었습니다:\n1. 일부 경우 화분의 조명 상태가 잘못 표시되던 문제를 수정했습니다.\n2. [감염물: 생존, 점령, 보존] 시나리오에서 AoE 피해 증폭 스킬이 ‘풍선 생체기계’에 잘못 적용되던 문제를 수정했습니다.\n\n원스휴먼 개발팀",
+   "engine": "deepl",
+   "images": [],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1580900631512621140"
+  },
+  {
    "id": "1580538142220619777",
    "category": "업데이트",
    "channel": "원스휴먼-업데이트",
