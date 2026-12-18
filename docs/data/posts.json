@@ -1,6 +1,20 @@
 {
  "posts": [
   {
+   "id": "1583431369063669883",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢patch-notes",
+   "forwarded": false,
+   "timestamp": "2026-12-18T10:30:57.117000+00:00",
+   "edited": null,
+   "source": "# 3.2.3 Bug Fixes (December 18)\nDear Metas,\nIf you encounter any issues while playing, please contact us using the following methods:\nPC: ESC - Support & Feedback - Submit Suggestion\nMobile: Map left-side menu - Headphones icon at bottom right - Suggestions - Submit Suggestion\nIf you're offline, you can also report issues via our official email: oncehuman@global.netease.com. We'll investigate as soon as we receive your message.\nWe've been gathering community feedback and actively addressing your concerns.\n\nThe following issues have been fixed:\nFixed an issue where players did not receive Battle Pass Exp after successfully completing [The Echo War].\nThe following issues are expected to be fixed by 6:00 AM PT. Actual completion time may vary:\n1. Fixed an issue where hand animations for [Wish Sprite - Extradimensional Cat] could cause clipping in some cases.\n2. Fixed an issue where players could not scroll up or down in the chat window in some cases.\n3. Increased the drop rate for firework crafting materials, making it easier to collect what you need to craft fireworks!\n\nOnce Human Development Team",
+   "ko": "# 3.2.3 버그 수정 (12월 18일)\n메타 여러분,\n게임을 플레이하는 동안 문제가 발생하면 다음 방법 중 하나를 통해 저희에게 문의해 주시기 바랍니다:\nPC: ESC - 지원 및 피드백 - 제안 제출\n모바일: 왼쪽 메뉴의 ‘지도’ - 오른쪽 하단의 헤드폰 아이콘 - 제안 - 제안 보내기\n인터넷에 접속할 수 없는 경우, 공식 이메일(oncehuman@global.netease.com)을 통해 문제를 신고하실 수도 있습니다. 메시지를 수신하는 대로 즉시 조사해 드리겠습니다.\n저희는 커뮤니티의 의견을 수렴해 왔으며, 여러분의 우려 사항에 적극적으로 대응해 왔습니다.\n\n다음과 같은 문제가 수정되었습니다:\n[에코 전쟁]을 성공적으로 완료했음에도 플레이어가 배틀 패스 경험치를 획득하지 못하던 문제를 수정했습니다.\n다음 문제들은 태평양 표준시(PT) 오전 6시까지 해결될 예정입니다. 실제 완료 시간은 달라질 수 있습니다:\n1. [위시 스프라이트 - 차원 너머의 고양이]의 손 애니메이션이 특정 상황에서 클리핑 현상이 발생하던 문제를 수정했습니다.\n2. 특정 상황에서 플레이어가 채팅 창에서 위아래로 스크롤할 수 없던 문제를 수정했습니다.\n3. 불꽃놀이 제작 재료의 드랍률이 상승하여, 불꽃놀이를 제작하는 데 필요한 재료를 더 쉽게 모을 수 있게 되었습니다!\n\n원스휴먼 개발팀",
+   "engine": "deepl",
+   "images": [],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1583431369063669883"
+  },
+  {
    "id": "1583041832437293189",
    "category": "업데이트",
    "channel": "원스휴먼-업데이트",
