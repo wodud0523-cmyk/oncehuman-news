@@ -1,6 +1,34 @@
 {
  "posts": [
   {
+   "id": "1585195645868974194",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢patch-notes",
+   "forwarded": false,
+   "timestamp": "2026-12-23T07:21:33.486000+00:00",
+   "edited": null,
+   "source": "5. To make it easier to earn rewards, we've raised the weekly limits for each type of Decor in [Deck the Wish Tree]. The maximum number of Decoration Points that can be earned each week has increased from 14,000 to 20,000. The new limits are as follows:\nGift Box Decor: Increased from 140 to 160\nChristmas Star Decor: Increased from 100 to 120\nSnowflake Decor: Increased from 60 to 70\nGingerbread Man Decor: Increased from 14 to 25\nBell Decor: Increased from 5 to 15\nDecor will now continue to drop until January 4, 2027, at 6:00 AM (server time). Metas who already reached the previous weekly limit can collect more Decor after the update.\n\nOnce Human Development Team",
+   "ko": "5. 보상을 더 쉽게 획득할 수 있도록, [소원 나무를 꾸미기]에서 각 장식 유형별 주간 한도를 상향 조정했습니다. 매주 획득할 수 있는 장식 포인트의 최대치가 14,000에서 20,000으로 증가했습니다. 새로운 한도는 다음과 같습니다:\n선물 상자 장식: 140에서 160으로 증가\n크리스마스 별 장식: 100개에서 120개로 증가\n눈송이 장식: 60에서 70으로 증가\n진저브레드 맨 장식: 14개에서 25개로 증가\n벨 데코: 5에서 15로 증가\n이제 데코는 2027년 1월 4일 오전 6시(서버 시간)까지 계속 획득할 수 있습니다. 이미 지난 주간 한도에 도달한 메타들은 업데이트 후에도 데코를 추가로 획득할 수 있습니다.\n\n원스휴먼 개발팀",
+   "engine": "deepl",
+   "images": [],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1585195645868974194"
+  },
+  {
+   "id": "1585195644937703488",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢patch-notes",
+   "forwarded": false,
+   "timestamp": "2026-12-23T07:21:33.264000+00:00",
+   "edited": null,
+   "source": "# 3.2.3 Bug Fixes (December 23)\n\nDear Metas,\nIf you encounter any issues while playing, please contact us using the following methods:\nPC: ESC - Support & Feedback - Submit Suggestion\nMobile: Map left-side menu - Headphones icon at bottom right - Suggestions - Submit Suggestion\nIf you're offline, you can also report issues via our official email: oncehuman@global.netease.com. We'll investigate as soon as we receive your message.\nWe've been gathering community feedback and actively addressing your concerns.\n\nThe following issues have been fixed:\n\n1. Fixed an issue where players could be unexpectedly teleported near Event Island in the [Isles of Abyss] scenario.\n2. Fixed an issue where players could not see which cosmetics they already owned when using the [Christmas Cosmetic Selection Reward Crate].\n3. Fixed an issue where some UI notifications overlapped after all core rewards in [Wish Strike] had been claimed.\n4. Improved the reward claim experience in [Wish Strike]. After claiming all rewards in the pool, players will now see a notice when they try to play again, helping prevent them from accidentally using tickets or hammers.",
+   "ko": "# 3.2.3 버그 수정 (12월 23일)\n\n메타 여러분,\n게임을 플레이하는 동안 문제가 발생하면 다음 방법을 통해 저희에게 연락해 주시기 바랍니다:\nPC: ESC - 지원 및 피드백 - 제안 제출\n모바일: 왼쪽 메뉴의 ‘지도’ - 오른쪽 하단의 헤드폰 아이콘 - 제안 - 제안 보내기\n인터넷에 접속할 수 없는 경우, 공식 이메일(oncehuman@global.netease.com)을 통해 문제를 신고하실 수도 있습니다. 메시지를 수신하는 대로 즉시 조사해 드리겠습니다.\n저희는 커뮤니티의 의견을 수렴해 왔으며, 여러분의 우려 사항에 적극적으로 대응해 왔습니다.\n\n다음과 같은 문제가 수정되었습니다:\n\n1. [심연의 섬] 시나리오에서 플레이어가 예기치 않게 이벤트 섬 근처로 순간이동되는 현상을 수정했습니다.\n2. [크리스마스 코스메틱 선택 보상 상자]를 사용할 때, 플레이어가 이미 소유하고 있는 코스메틱을 확인할 수 없던 문제를 수정했습니다.\n3. [위시 스트라이크]의 모든 핵심 보상을 수령한 후 일부 UI 알림이 겹쳐 표시되던 문제를 수정했습니다.\n4. [위시 스트라이크]의 보상 수령 경험을 개선했습니다. 이제 보상 풀에 있는 모든 보상을 수령한 후 다시 게임을 시도하면 알림이 표시되어, 플레이어가 실수로 티켓이나 망치를 사용하는 것을 방지할 수 있습니다.",
+   "engine": "deepl",
+   "images": [],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1585195644937703488"
+  },
+  {
    "id": "1583454942935646280",
    "category": "이벤트",
    "channel": "원스휴먼-이벤트",
