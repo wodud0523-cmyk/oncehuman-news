@@ -1,6 +1,20 @@
 {
  "posts": [
   {
+   "id": "1585598427163795592",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢patch-notes",
+   "forwarded": false,
+   "timestamp": "2026-12-24T10:02:04.030000+00:00",
+   "edited": null,
+   "source": "# 3.2.3 Bug Fixes (December 24)\nDear Metas,\nIf you encounter any issues while playing, please contact us using the following methods:\nPC: ESC - Support & Feedback - Submit Suggestion\nMobile: Map left-side menu - Headphones icon at bottom right - Suggestions - Submit Suggestion\nIf you're offline, you can also report issues via our official email: oncehuman@global.netease.com. We'll investigate as soon as we receive your message.\nWe've been gathering community feedback and actively addressing your concerns.\n\nThe following issues have been fixed:\n\n1. [Mobile Only] Fixed an issue where players were occasionally unable to build.\n2. In the Deviation settings on Custom Servers, we've added Christmas Morphed attribute options for [Pyro Dino], [Paper Doll], and [Atomic Snail]. We've also added [Christmas Spirit Deer] to the list of items that can be distributed.\n3. [Xbox Only] Due to an Xbox service disruption, some Xbox players may not have received the content they purchased. Xbox services have been restored, and affected purchases will be delivered gradually.\nIf you're still experiencing this issue, please contact us through in-game customer support. We'll help look into it and resolve the issue.\n\nOnce Human Development Team",
+   "ko": "# 3.2.3 버그 수정 (12월 24일)\n메타 여러분,\n게임을 플레이하는 동안 문제가 발생하면 다음 방법을 통해 저희에게 연락해 주시기 바랍니다:\nPC: ESC - 지원 및 피드백 - 제안 제출\n모바일: 왼쪽 메뉴의 ‘지도’ - 오른쪽 하단의 헤드폰 아이콘 - 제안 - 제안 보내기\n인터넷에 접속할 수 없는 경우, 공식 이메일(oncehuman@global.netease.com)을 통해 문제를 신고하실 수도 있습니다. 메시지를 수신하는 대로 즉시 조사해 드리겠습니다.\n저희는 커뮤니티의 의견을 수렴해 왔으며, 여러분의 우려 사항에 적극적으로 대응해 왔습니다.\n\n다음과 같은 문제가 수정되었습니다:\n\n1. [모바일 전용] 플레이어가 가끔 건물을 지을 수 없던 문제를 수정했습니다.\n2. 커스텀 서버의 ‘변형’ 설정에서 [파이로 디노], [페이퍼 돌], [아토믹 스네일]에 대한 ‘크리스마스 변형’ 속성 옵션을 추가했습니다. 또한 배포 가능한 아이템 목록에 [크리스마스 스피릿 디어]를 추가했습니다.\n3. [Xbox 전용] Xbox 서비스 중단으로 인해 일부 Xbox 이용자분들께서는 구매하신 콘텐츠를 받지 못하셨을 수 있습니다. 현재 Xbox 서비스가 정상화되었으며, 해당 구매 내역은 순차적으로 제공될 예정입니다.\n이 문제가 여전히 발생한다면, 게임 내 고객 지원 센터를 통해 문의해 주시기 바랍니다. 저희가 문제를 확인하고 해결해 드리겠습니다.\n\n원스휴먼 개발팀",
+   "engine": "deepl",
+   "images": [],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1585598427163795592"
+  },
+  {
    "id": "1585507724832153661",
    "category": "이벤트",
    "channel": "원스휴먼-이벤트",
