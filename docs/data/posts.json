@@ -1,6 +1,168 @@
 {
  "posts": [
   {
+   "id": "1587767496323113053",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:41:10.417000+00:00",
+   "edited": null,
+   "source": "## New Shop Arrivals\n### Lightforge Loot Crate: Frostlight Spiral Is Now Available for a Limited Time!\nAvailability: After the December 30 PT version update\n\n“Shards of ice turn to jade, and a river of stars settles on your shoulders. A rendezvous on the ice awaits, only on a winter's night.”\nThe [Frostlight Spiral] Lightforge Loot Crate features the Legendary fashion set “Frosted Starlight Set”, the Legendary cradle backpack “Astral Butterfly”, and the Epic Hype furniture formula “Formula: Starlight Music Box”. Starlight glints on the frost, and a butterfly rests in a dream. In the faint light refracted through ice crystals, listen for the echo of the stars turning in their orbits…\n\nFor more details and draw probabilities, see the Lightforge Loot Crate announcement >>> [Lightforge Loot Crate Announcement](https://www.oncehuman.game/news/update/20240815/40780_1174367.html)\n\n**CONSOLE VERSION PLAY FOR FREE NOW - Once Human Official**\n\nIn Once Human, the strange worlds survival game, anomalies aren't just threats—they're your means to survival. Harness them to explore the Stardust-infected wasteland, automate your shelter, and mutate yourself for combat. From crafting to fighting, anomalies are your only way to survive. Survive together, we were Once Human.",
+   "ko": "## 신상품 입고\n### 라이트포지 전리품 상자: ‘프로스트라이트 스파이럴’이 한정 기간 동안 출시되었습니다!\n이용 가능 시기: 12월 30일 PT 버전 업데이트 이후\n\n“얼음 조각들이 비취로 변하고, 별들의 강이 당신의 어깨 위에 내려앉습니다. 얼음 위에서의 만남이 기다리고 있습니다. 오직 겨울밤에만 말이죠.”\n[프로스트라이트 스파이럴] 라이트포지 전리품 상자에는 전설급 패션 세트 “프로스티드 스타라이트 세트”, 전설급 요람형 배낭 “아스트랄 버터플라이”, 그리고 에픽급 하이프 가구 제조법 “제조법: 스타라이트 뮤직박스”가 포함되어 있습니다. 서리 위에서 별빛이 반짝이고, 나비는 꿈속에서 쉬고 있습니다. 얼음 결정에 굴절되어 스며드는 희미한 빛 속에서, 궤도를 돌며 움직이는 별들의 메아리를 귀 기울여 들어보세요…\n\n자세한 내용과 획득 확률은 Lightforge 전리품 상자 공지사항을 참조하세요 >>> [Lightforge 전리품 상자 공지사항](https://www.oncehuman.game/news/update/20240815/40780_1174367.html)\n\n**콘솔 버전 지금 무료로 플레이하세요 - 원스휴먼 공식**\n\n기이한 세계를 배경으로 한 생존 게임 《원스휴먼》에서 이상 현상은 단순한 위협이 아니라, 생존을 위한 수단입니다. 이상 현상을 활용하여 ‘스타더스트’에 오염된 황무지를 탐험하고, 거처를 자동화하며, 전투를 위해 자신의 능력을 변이시키세요. 제작부터 전투에 이르기까지, 이상 현상은 생존을 위한 유일한 길입니다. 함께 살아남읍시다. 우리 모두 한때는 인간이었으니까요.",
+   "engine": "deepl",
+   "images": [
+    "https://cdn.discordapp.com/attachments/1019536385008467968/1587750243838074880/cf676739-2f1f-4d33-a439-6ce682aafeb1.png?ex=6b361325&is=6b34c1a5&hm=a0ef62eb682d2b2ce1915e794440d55afec56d841ad2b151ef3358dc84f8c994&",
+    "media/1587767496323113053_1.png",
+    "media/1587767496323113053_2.jpg"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767496323113053"
+  },
+  {
+   "id": "1587767450680954972",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:40:59.535000+00:00",
+   "edited": null,
+   "source": "Note: In internal testing, we found that pairing Brahminy with the Butterfly's Emissary Battle Skill made Bounce perform far beyond expectations against tightly packed targets, which could seriously affect server stability.\n\nWe want to preserve as much of the fun of chaining damage with Brahminy's Bounce as possible, so this adjustment only adds a 0.5-second trigger cooldown per target to Brahminy's Bounce. The cooldown is mainly intended to limit repeated hits on the same target in very quick succession. Brahminy can still trigger Bounce reliably through sustained fire, and the more enemies the Butterfly's Emissary Battle Skill hits, the more often it can trigger Brahminy's Bounce.\n\nIn addition, when a Battle Skill or another source of non-bullet damage lands a Crit Hit or hits a Weakspot, any Brahminy Bounce it triggers will gain 1 additional bounce.\n\n2. MPS7 - Outer Space\n\nIn this adjustment, we improved how \"Outer Space\" summons lightning. Instead of having to hit targets affected by Power Surge 12 times, triggering Power Surge now has a chance to summon 5 lightning strikes at once. The strikes hit enemies within 6 meters of the target in succession.\n\nAt the same time, we're also increasing the Shock Elemental DMG bonus for \"Outer Space\" and making lightning strikes benefit from Power Surge DMG bonuses. We hope these changes will further strengthen the weapon's specialty of triggering Power Surge frequently, helping Metas maintain strong damage output when fighting groups or switching targets often.",
+   "ko": "참고: 내부 테스트 결과, ‘브라미니’와 ‘나비의 사자’ 전투 스킬을 조합했을 때, 밀집된 적군에 대해 ‘바운스’의 성능이 예상보다 훨씬 뛰어나서 서버 안정성에 심각한 영향을 미칠 수 있는 것으로 확인되었습니다.\n\n우리는 ‘브라미니의 바운스’를 통해 피해를 연쇄적으로 입히는 재미를 최대한 유지하고 싶기 때문에, 이번 조정에서는 ‘브라미니의 바운스’에 대상당 0.5초의 발동 재사용 대기시간만 추가합니다. 이 재사용 대기시간은 주로 동일한 대상에게 매우 짧은 간격으로 연속 타격을 가하는 것을 제한하기 위한 것입니다. 브라미니는 여전히 지속적인 사격을 통해 ‘바운스’를 안정적으로 발동할 수 있으며, ‘나비의 사자’ 전투 스킬이 적을 더 많이 명중시킬수록 ‘브라미니의 바운스’가 더 자주 발동됩니다.\n\n또한, 전투 스킬이나 총알이 아닌 다른 원인으로 가한 피해가 치명타를 기록하거나 약점을 명중시킬 경우, 이에 의해 발동된 ‘브라미니 바운스’는 반사 횟수가 1회 추가됩니다.\n\n2. MPS7 - 우주\n\n이번 조정에서 “우주”의 번개 소환 방식이 개선되었습니다. 이제 ‘파워 서지’ 효과가 적용된 대상을 12회 명중시켜야 했던 기존 방식 대신, ‘파워 서지’를 발동하면 한 번에 5개의 번개를 소환할 확률이 생겼습니다. 이 번개들은 대상으로부터 6미터 이내의 적들을 차례로 타격합니다.\n\n이와 동시에, “우주”의 충격 원소 대미지 보너스를 상향하고, 번개 공격이 ‘파워 서지’ 대미지 보너스의 혜택을 받을 수 있도록 조정했습니다. 이러한 변경 사항을 통해 이 무기의 특징인 ‘파워 서지’ 발동 빈도를 더욱 높여, 메타가 적 무리를 상대하거나 표적을 자주 전환할 때도 강력한 대미지 출력을 유지할 수 있기를 바랍니다.",
+   "engine": "deepl",
+   "images": [
+    "media/1587767450680954972_0.png"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767450680954972"
+  },
+  {
+   "id": "1587767432960016548",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:40:55.310000+00:00",
+   "edited": null,
+   "source": "3. Challenge Rewards and Final Rankings\n\nDuring this Monitoring Period, clearing any stage qualifies for a participation reward when results are finalized. The top 500 Metas in each region will also receive leaderboard rewards based on their final ranking bracket. Clearing the same stage again can refresh the leaderboard result but will not award that stage's rewards again.",
+   "ko": "3. 도전 보상 및 최종 순위\n\n이번 모니터링 기간 동안, 어떤 스테이지를 클리어하더라도 결과가 확정되면 참여 보상을 받을 수 있습니다. 또한 각 지역별 상위 500명의 메타는 최종 순위 구간에 따라 리더보드 보상을 받게 됩니다. 동일한 스테이지를 다시 클리어하면 리더보드 순위가 갱신될 수 있지만, 해당 스테이지의 보상은 다시 지급되지 않습니다.",
+   "engine": "deepl",
+   "images": [
+    "media/1587767432960016548_0.png"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767432960016548"
+  },
+  {
+   "id": "1587767414320402548",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:40:50.866000+00:00",
+   "edited": null,
+   "source": "1. HAMR - Brahminy\n\nIn this adjustment, we're increasing \"Brahminy\"'s chance to trigger Bounce to 90% on a direct hit against an enemy or a hit against the environment. We're also adding a 35% Bounce DMG bonus. This makes its damage more consistent when bouncing shots off surfaces such as walls and the ground.\n\nAt the same time, we're also increasing the base count of bounces from 2 to 3. If the shot lands a Crit Hit or hits a Weakspot, it bounces 1 additional time. The goal is to make precise shots more rewarding while keeping \"Brahminy\"'s specialty to use the terrain to its advantage.",
+   "ko": "1. HAMR - 브라미니\n\n이번 조정에서 “브라미니”가 적을 직접 명중시키거나 환경에 명중했을 때 ‘바운스’ 효과가 발동할 확률을 90%로 높입니다. 또한 '바운스' 피해량에 35%의 보너스를 추가합니다. 이를 통해 벽이나 지면과 같은 표면에서 탄환이 튕겨나갈 때 피해량이 더 일관되게 유지됩니다.\n\n이와 동시에, 탄환의 기본 반사 횟수도 2회에서 3회로 늘립니다. 치명타가 발생하거나 약점을 명중할 경우, 탄환이 1회 더 반사됩니다. 이는 “브라미니”가 지형을 활용하는 특유의 장점을 유지하면서도, 정밀한 사격에 더 큰 보상을 제공하기 위함입니다.",
+   "engine": "deepl",
+   "images": [
+    "media/1587767414320402548_0.png"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767414320402548"
+  },
+  {
+   "id": "1587767403876450407",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:40:48.376000+00:00",
+   "edited": null,
+   "source": "### New Fashion Custom Dye Options\nThe following cosmetics now support Custom Dye:\n\nSunny Flower Hat, White Sun Hat, Sunny Ranch Hat, Swift Shadow Helmet, Serpsoul Helmet, Fluffy Whisper Headwear, Falcon Pulse Headwear, Berry Candy Headwear, Fluffy Commander Headgear, Dark Splendor Headwear, Island Fisherman's Hat, Afterglow Helmet, Golden Branch Crown, Chefosaurus Rex Headgear, Hydronaut Fish Helmet, White Flower Headwear, Blazing Carton Headwear, Galactic Focus Headwear, Obsidian Beret, Tipsy Sequence Headwear, Pudding Time, Lightwisp Mushroom Hat, Still-warm Hat, Alien Visitor Headwear, Loading Headwear, Silver Melody Headwear, You Okay? Hair Accessory, Dance Power Headwear, Angry Pout Headwear, Watermelon Headwear, Devour in One Bite Headwear, King's Game Headwear, Magmaflow Headwear, Unending Ember Mitsuko Headwear, Fluffy Dog Earcups, Glazed Briar, Mediterranean Holiday, Cloud Shadow Sun Hat, Misty Avenue Hat, Scarlet Scarab Helmet, Vanguard Spike Helmet, Jester Facecover, Warrior Panda Headwear, Starlit Odyssey Cap, Spiked Hat, Violet Dark Swamp Headgear, Waxed Cap, Trendsetter Cap, Grinning Hat, Carbonate Signal Cap, Skyblue Peaked Cap, Leopard Beret, Plaid Beret, Azure Beyond Hat, All-weather Fisherman's Hat, Trendy Bucket Hat, Sunset Crimson Hat, Exotic Island Celebrity Hat, Rust-Red Time Cap, Carton Dinosaur Head, Rebellious Rivet Hat, Natural Curl Alpaca Hat, Electronic Meow, Serpent Forest Hat, Aviator's Hat, Childhood Dream Hat, Battlefield Quarterback Helmet, Quirky Octopus Hat, Bear Adventure Headwear, Deep Sea Plush Headwear, Night Tale Hat, Old Anecdote Hat, Timely Snow Beanie, Rainboweave Warm Hat, Firewood Red Checkered Cap, Daydream Baseball Cap, No. 13 Bunny Street Headwear, Scaleshadow Pioneer Helmet, Power of Thunder Headgear, Rainbow Mane, Angel Halo Headwear, Glowing Cat Ear Headwear.\n\n## New Events\nNew Warm-up Event: The End Approaches Is Now Live\nUnidentified data fluctuations are spreading across Nalcott, and a mysterious signal echo from an unknown source has been detected on the global communications channel.\n\"The countdown has begun, and the end is quietly approaching. Metas, are you ready for the arrival of a new world?\"\nEvent Period: December 31, 2026 (after server maintenance) – January 14, 2027, at 6:00 AM (server time)\nHow to Participate: After the update, visit the in-game event page to decipher the preview footage and select the sign-up link to listen to the echo, getting an early look at the changes about to sweep across Nalcott.",
+   "ko": "### 새로운 패션 맞춤 염색 옵션\n다음 화장품들은 이제 ‘커스텀 염색’ 기능을 지원합니다:\n\n써니 플라워 모자, 화이트 선햇, 써니 랜치 모자, 스위프트 섀도우 헬멧, 서프소울 헬멧, 푹신한 속삭임 모자, 팔콘 펄스 모자, 베리 캔디 모자, 푹신한 사령관 모자, 다크 스플렌더 모자, 섬 어부 모자, 애프터글로우 헬멧, 황금 가지 왕관, 셰포사우루스 렉스 모자, 하이드로나우트 물고기 헬멧, 흰 꽃 머리 장식, 타오르는 골판지 머리 장식, 은하계 포커스 머리 장식, 흑요석 베레모, 취한 시퀀스 머리 장식, 푸딩 타임, 빛의 정령 버섯 모자, 아직 따뜻한 모자, 외계인 방문자 머리 장식, 로딩 머리 장식, 실버 멜로디 머리 장식, 괜찮아? 헤어 액세서리, 댄스 파워 모자, 화난 삐죽이 모자, 수박 모자, 한 입에 덥어먹기 모자, 킹스 게임 모자, 마그마플로우 모자, 끝없는 숯불 미츠코 모자, 푹신한 강아지 귀마개, 글레이즈드 브라이어, 지중해 휴가, 구름 그림자 선캡, 안개 낀 거리 모자, 스칼렛 풍뎅이 헬멧, 선봉대 스파이크 헬멧, 광대 안면 가리개, 전사 팬더 모자, 별빛 오디세이 캡, 스파이크 모자, 보라색 어두운 늪 모자, 왁스 처리된 캡, 트렌드세터 캡, 웃는 모자, 탄산 신호 모자, 하늘색 챙 모자, 표범 베레모, 체크무늬 베레모, 푸른 저 너머 모자, 전천후 어부 모자, 트렌디한 버킷 모자, 석양 진홍 모자, 이국적인 섬의 셀러브리티 모자, 녹슨 빨강 타임 캡, 골판지 공룡 머리, 반항적인 리벳 모자, 자연 곱슬 알파카 모자, 전자 야옹, 뱀의 숲 모자, 비행사 모자, 어린 시절의 꿈 모자, 전장 쿼터백 헬멧, 기발한 문어 모자, 곰 모험 모자, 심해 봉제 인형 모자, 밤의 이야기 모자, 옛 일화 모자, 제때 찾아온 눈 비니, 무지개 짜임 따뜻한 모자, 장작 빨강 체크 무늬 모자, 백일몽 야구 모자, 13번 토끼 거리 모자, 비늘 그림자 개척자 헬멧, 천둥의 힘 머리 장식, 무지개 갈기, 천사 후광 머리 장식, 빛나는 고양이 귀 머리 장식.\n\n## 새로운 행사\n새로운 워밍업 이벤트: ‘종말이 다가온다’가 지금 시작되었습니다\n날코트 전역에 정체 불명의 데이터 변동 현상이 확산되고 있으며, 전 세계 통신 채널에서 출처를 알 수 없는 신호의 반향이 감지되었습니다.\n\"카운트다운이 시작되었고, 끝이 조용히 다가오고 있습니다. 메타 여러분, 새로운 세상의 도래를 맞이할 준비가 되셨나요?\"\n이벤트 기간: 2026년 12월 31일(서버 점검 후) ~ 2027년 1월 14일 오전 6:00(서버 시간 기준)\n참여 방법: 업데이트 후, 게임 내 이벤트 페이지를 방문하여 미리보기 영상을 해독하고, 등록 링크를 선택해 메아리를 들어보세요. 그러면 곧 날코트 전역을 휩쓸게 될 변화들을 미리 엿볼 수 있습니다.",
+   "engine": "deepl",
+   "images": [
+    "media/1587767403876450407_0.png"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767403876450407"
+  },
+  {
+   "id": "1587767384196915312",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:40:43.684000+00:00",
+   "edited": "2026-12-30T09:40:44.030000+00:00",
+   "source": "4. How to Participate and Challenge Notes\n\nHow to Participate:\n1) Check the [Rift Entrance] icon on the World Map to confirm its location and basic information about the game mode.\n2) Head to the [Rift Entrance] in the Wilderness, interact with it, and select [Challenge]. You can then start the challenge from the details screen.\n3) [Challenge Overview] can also be opened from the system menu to see the current theme, personal progress, Calibration Parameter unlocks, the Leaderboard, and a preview of the rewards.\n\nChallenge Notes:\n1) Challenge progress and leaderboard results update only after you clear the current stage. A run counts as a failure if time runs out, your character dies, you voluntarily withdraw, or you are disconnected from the challenge.\n2) If you disconnect or leave during a challenge, items and resources already used in the run won't be refunded. Please check your network connection and loadout before starting the challenge.\n3) Once this Monitoring Period ends, [Unknown Rift] will enter its [Dormant Period]. Rift challenges will be unavailable, but leaderboards, Personal Combat Records, and a preview of the next Monitoring Period will still be available. After this trial run, we'll continue to improve future challenges based on the performance and feedback of all Metas.\n\nFor more details, see the Dev Blog >>> [Dev Blog | Unknown Rift: A New Solo PvE Challenge Mode Coming for a Limited Time](https://www.oncehuman.game/news/devBlog/20261223/40781_1323715.html)\n\n### Combat Balance Adjustments\nThis update adjusts the mechanics and stats of HAMR - Brahminy, MPS7 - Outer Space, and ACS12 - Pyroclasm Starter to reinforce each weapon's playstyle and improve how it handles in different combat situations. We're also lowering the threshold for Slow and Steady's extra damage bonus, making it easier for Metas to maintain the full bonus in combat.",
+   "ko": "4. 참여 방법 및 도전 과제 안내\n\n참여 방법:\n1) 세계 지도에서 [균열 입구] 아이콘을 확인하여 위치와 게임 모드에 대한 기본 정보를 확인하세요.\n2) 와일더니스에 있는 [균열 입구]로 이동하여 상호작용한 뒤, [도전]을 선택하세요. 그러면 상세 정보 화면에서 도전을 시작할 수 있습니다.\n3) [챌린지 개요]는 시스템 메뉴에서도 열 수 있으며, 여기에서 현재 테마, 개인 진행 상황, 해금된 보정 매개변수, 순위표 및 보상 미리보기를 확인할 수 있습니다.\n\n챌린지 참고 사항:\n1) 챌린지 진행 상황과 순위표 결과는 현재 스테이지를 클리어한 후에만 업데이트됩니다. 시간이 다 되거나, 캐릭터가 사망하거나, 자발적으로 중도 포기하거나, 챌린지 연결이 끊어지면 해당 플레이는 실패로 간주됩니다.\n2) 챌린지 도중 연결이 끊기거나 게임을 종료할 경우, 해당 플레이에서 이미 사용한 아이템과 자원은 환불되지 않습니다. 챌린지를 시작하기 전에 네트워크 연결 상태와 장비 구성을 확인해 주세요.\n3) 이번 모니터링 기간이 종료되면, [알 수 없는 균열]은 [휴면 기간]에 접어들게 됩니다. 리프트 챌린지는 이용할 수 없게 되지만, 순위표, 개인 전투 기록, 그리고 다음 모니터링 기간에 대한 미리보기는 계속 이용할 수 있습니다. 이번 시범 운영을 마친 후, 모든 메타의 성과와 피드백을 바탕으로 향후 챌린지를 지속적으로 개선해 나갈 예정입니다.\n\n자세한 내용은 개발자 블로그를 참고해 주세요 >>> [개발자 블로그 | ‘Unknown Rift’: 기간 한정으로 선보이는 새로운 솔로 PvE 챌린지 모드](https://www.oncehuman.game/news/devBlog/20261223/40781_1323715.html)\n\n### 전투 밸런스 조정\n이번 업데이트에서는 HAMR - Brahminy, MPS7 - Outer Space, ACS12 - Pyroclasm Starter의 메커니즘과 스탯을 조정하여 각 무기의 플레이 스타일을 강화하고, 다양한 전투 상황에서 무기의 조작감을 개선합니다. 또한 ‘Slow and Steady’의 추가 피해 보너스 발동 조건을 완화하여, 메타가 전투 중 최대 보너스를 더 쉽게 유지할 수 있도록 했습니다.",
+   "engine": "deepl",
+   "images": [
+    "media/1587767384196915312_0.png"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767384196915312"
+  },
+  {
+   "id": "1587767383932805150",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:40:43.621000+00:00",
+   "edited": null,
+   "source": "3. ACS12 - Pyroclasm Starter\n\nAfter this adjustment, \"Pyroclasm Starter\" will use Dragon's Breath Rounds by default, with no need to charge the weapon and reload to switch ammo types. We're also adding a splash effect to the Dragon's Breath Rounds, so Metas can set nearby enemies on fire while focusing their shots on the current target.\n\nAt the same time, we're shifting Deviant Particles from boosting damage to improving mobility and sustained combat capability. After defeating an enemy, Metas can pick up Deviant Particles to replenish ammo and gain a Movement Speed bonus, helping them reach the next target faster and keep up the pressure.",
+   "ko": "3. ACS12 - 파이로클라즘 스타터\n\n이번 조정 이후, “파이로클라스름 스타터”는 기본적으로 ‘드래곤의 숨결 탄’을 사용하게 되며, 탄종 변경을 위해 무기를 장전하거나 재장전할 필요가 없습니다. 또한 ‘드래곤의 숨결 탄약’에 파편 효과를 추가하여, 메타가 현재 표적에 사격을 집중하면서도 주변 적들에게 불을 붙일 수 있게 됩니다.\n\n동시에, ‘변이체 입자’의 효과를 피해량 증가에서 기동성 및 지속 전투 능력 향상으로 전환하고 있습니다. 적을 처치한 후, 메타는 ‘변이체 입자’를 주워 탄약을 보충하고 이동 속도 보너스를 얻을 수 있으며, 이를 통해 다음 목표물에 더 빨리 도달하여 지속적인 압박을 가할 수 있게 됩니다.",
+   "engine": "deepl",
+   "images": [
+    "media/1587767383932805150_0.png"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767383932805150"
+  },
+  {
+   "id": "1587767382670053406",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:40:43.320000+00:00",
+   "edited": null,
+   "source": "**Availability Window:**\nDecember 30, 2026 (after update) – February 16, 2027 PT\n\n**Affected Scenarios:**\n[Manibus], [The Way of Winter], [Endless Dream], and [Isles of Abyss]. Metas in these scenarios can participate without completing any additional main story quests. The game mode is not currently available in [Deviation: Survive, Capture, Preserve] or other scenarios.\n\n1. Core Rules and Rankings\n1) The window when [Unknown Rift] challenges are available is called the [Monitoring Period]. During this period, Metas enter the Rift alone and unlock the next stage by completing the current stage's objective within the time limit. Regular stages have a 6-minute limit and boss stages have a 10-minute limit. Stage progress is shared by all characters on the same account.\n2) Leaderboard results are tracked separately for each Monitoring Period. Rankings are based first on the highest stage cleared. If Metas clear the same highest stage, the shorter clear time on that stage ranks higher.\n3) Cleared stages can be replayed to try for a better leaderboard result. Challenge history, personal highest stage, and rankings can also be reviewed under [Personal Combat Record].\n\n2. Stage Types and Combat Bonuses\n1) 7 challenge stage types: Enemy lineups, combat pacing, and clear objectives vary by stage type. Different stage-specific rules and combat bonuses are added as Metas progress to higher stages.\n2) [Floor Domain Variable]: Each stage has its own fixed rules that affect combat, such as enemy strength, the proportions in which different enemy types appear, additional reinforcements, and restrictions on certain items. Metas can review the rules on the preparation screen before entering and adjust their weapons, Deviations, and consumables accordingly.\n3) [Calibration Parameters]: Metas unlock additional combat bonuses as they progress through the challenge:",
+   "ko": "**가용성 기간:**\n2026년 12월 30일 (업데이트 후) – 2027년 2월 16일 (태평양 표준시)\n\n**해당 시나리오:**\n[무한한 꿈], [혹독한 겨울], [끝없는 꿈], [심연의 섬]. 이 시나리오에 등장하는 메타 캐릭터는 별도의 메인 스토리 퀘스트를 완료하지 않아도 참여할 수 있습니다. 현재 [감염물: 생존, 점령, 보존] 및 기타 시나리오에서는 이 게임 모드를 이용할 수 없습니다.\n\n1. 기본 규칙 및 순위\n1) [알 수 없는 균열] 도전 과제가 이용 가능한 기간을 [모니터링 기간]이라고 합니다. 이 기간 동안 메타는 혼자서 리프트에 진입하여, 제한 시간 내에 해당 스테이지의 목표를 달성함으로써 다음 스테이지를 해금합니다. 일반 스테이지의 제한 시간은 6분이며, 보스 스테이지의 제한 시간은 10분입니다. 스테이지 진행 상황은 같은 계정의 모든 캐릭터가 공유합니다.\n2) 순위표 결과는 각 모니터링 기간별로 별도로 집계됩니다. 순위는 우선 클리어한 최고 스테이지를 기준으로 결정됩니다. 메타들이 동일한 최고 스테이지를 클리어한 경우, 해당 스테이지에서 클리어 시간이 더 짧은 쪽이 더 높은 순위를 차지합니다.\n3) 클리어한 스테이지는 다시 플레이하여 순위표에서 더 좋은 성적을 노릴 수 있습니다. 또한 [개인 전투 기록]에서 도전 내역, 개인 최고 스테이지, 순위를 확인할 수 있습니다.\n\n2. 무대 유형과 전투 보너스\n1) 7가지 챌린지 스테이지 유형: 스테이지 유형에 따라 적 구성, 전투 진행 속도, 클리어 목표가 달라집니다. 메타가 더 높은 스테이지로 진행될수록 각 스테이지별 고유 규칙과 전투 보너스가 추가됩니다.\n2) [플로어 도메인 변수]: 각 스테이지에는 적의 전투력, 다양한 적 유형의 출현 비율, 추가 증원군, 특정 아이템에 대한 제한 등 전투에 영향을 미치는 고유한 고정 규칙이 있습니다. 메타는 스테이지에 진입하기 전 준비 화면에서 해당 규칙을 확인하고, 이에 따라 무기, 감염물, 소모품을 조정할 수 있습니다.\n3) [보정 매개변수]: 메타는 챌린지를 진행하면서 추가 전투 보너스를 해금합니다:",
+   "engine": "deepl",
+   "images": [
+    "media/1587767382670053406_0.png"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767382670053406"
+  },
+  {
+   "id": "1587767382321926146",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:40:43.237000+00:00",
+   "edited": null,
+   "source": "# Version 3.2.4 Update Announcement (December 30 PT)\nDear Metas,\nThe servers will go offline for maintenance and an update on December 30, 2026, at 3:00 PM PT. Downtime is expected to last 2 hours (the actual reopening time may vary). Please plan your playtime accordingly.\n\nThis update introduces [Unknown Rift], a new solo PvE challenge mode available for a limited time. It also brings combat balance adjustments, more fashion items that support custom dyes, and new shop arrivals. [Custom Servers] are getting a new event system and updates to custom game modes. This version update also includes improvements to territory building, social features, and first-person view, as well as fixes for recent bugs.\n\nOnce maintenance is complete, the following rewards will be distributed: Starchrom ×1,000, Mitsuko's Mark ×100, Stardust Secret Crate - S16 (Epic) ×1, Mod Dust ×100, and Dog Selection Crate ×1.\n\nThe update size is approximately 2.24 GB on PC launchers, 255 MB on the PC client (NOTE: If the update is delayed on Steam, it may be downloaded more than once), 508 MB on Android, and 505 MB on iOS (actual size may differ). We recommend downloading the update over Wi-Fi.\n\nThe next update is scheduled for January 13, 2027, at 3:00 PM PT. Please take note of the time, Metas.\n\nBelow are the details of this update:\n\n## Content/Feature Updates\n### **Unknown Rift: A New Solo PvE Challenge Mode Coming for a Limited Time**\n[Unknown Rift], a new solo PvE challenge mode, is coming soon! There are 100 stages of solo challenges, with an Alpha fight every 10 stages. Step into the Rift to put your builds and combat skills to the test.",
+   "ko": "# 버전 3.2.4 업데이트 공지 (12월 30일 PT)\n메타 여러분,\n2026년 12월 30일 오후 3시(태평양 표준시)에 유지보수 및 업데이트를 위해 서버가 일시 중단됩니다. 중단 시간은 2시간 정도 소요될 예정입니다(실제 서비스 재개 시간은 달라질 수 있습니다). 이에 따라 게임 이용 일정을 조정해 주시기 바랍니다.\n\n이번 업데이트에서는 기간 한정으로 이용 가능한 새로운 1인 PvE 도전 모드인 [알 수 없는 균열]이 추가됩니다. 또한 전투 밸런스 조정, 염색 기능을 지원하는 추가 패션 아이템, 그리고 상점에 새로 입하된 상품들도 함께 제공됩니다. [커스텀 서버]에는 새로운 이벤트 시스템이 추가되고 커스텀 게임 모드가 업데이트됩니다. 또한 이번 버전 업데이트에는 영토 건설, 소셜 기능, 1인칭 시점 개선 사항과 함께 최근 발견된 버그 수정 사항도 포함되어 있습니다.\n\n정비가 완료되면 다음과 같은 보상이 지급됩니다: 스타크롬 ×1,000, 미츠코의 표식 ×100, 스타더스트 비밀 상자 - S16 (에픽) ×1, 모드 더스트 ×100, 그리고 개 선택 상자 ×1.\n\n업데이트 용량은 PC 런처 기준 약 2.24 GB, PC 클라이언트 기준 255 MB(참고: Steam에서 업데이트가 지연될 경우, 여러 번 다운로드될 수 있습니다), 안드로이드 기준 508 MB, iOS 기준 505 MB입니다(실제 용량은 다를 수 있습니다). Wi-Fi를 통해 업데이트를 다운로드하는 것을 권장합니다.\n\n다음 업데이트는 2027년 1월 13일 오후 3시(태평양 표준시)로 예정되어 있습니다. 메타 여러분, 시간을 꼭 확인해 주시기 바랍니다.\n\n이번 업데이트의 세부 내용은 다음과 같습니다:\n\n## 콘텐츠/기능 업데이트\n### **‘알 수 없는 균열’: 기간 한정으로 선보이는 새로운 솔로 PvE 도전 모드**\n새로운 1인용 PvE 도전 모드인 [미지의 균열]이 곧 출시됩니다! 총 100개의 1인용 도전 스테이지가 마련되어 있으며, 10개 스테이지마다 알파 보스전이 등장합니다. 균열 속으로 뛰어들어 여러분의 빌드와 전투 실력을 시험해 보세요.",
+   "engine": "deepl",
+   "images": [
+    "media/1587767382321926146_0.png"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767382321926146"
+  },
+  {
+   "id": "1587767381613092996",
+   "category": "업데이트",
+   "channel": "원스휴먼-업데이트",
+   "author": "Once Human #📢game-news",
+   "forwarded": false,
+   "timestamp": "2026-12-30T09:40:43.068000+00:00",
+   "edited": null,
+   "source": "4. Mod Adjustment: Slow and Steady\n\nWith \"Slow and Steady\" equipped, Metas previously had to stay close to full HP to get the full damage bonus. In combat, this could mean using healing items frequently to restore the additional bonus, even when they still had plenty of HP.\n\nIn this adjustment, we're lowering the HP threshold for triggering \"Slow and Steady\"'s additional damage bonus from 90% to 70%.\n\nFor more details, see the Dev Blog >>> [Dev Blog | December Combat Balance Adjustments](https://www.oncehuman.game/news/devBlog/20261225/40781_1324027.html)",
+   "ko": "4. 모드 조정: 천천히 그러나 꾸준히\n\n“천천히 그러나 꾸준히”가 장착된 상태에서 메타는 이전에는 최대 HP에 가까운 상태를 유지해야만 피해 보너스를 온전히 받을 수 있었습니다. 전투 중에는 HP가 아직 넉넉한 상황에서도 추가 보너스를 회복하기 위해 치유 아이템을 자주 사용해야만 했습니다.\n\n이번 조정에서 “Slow and Steady”의 추가 피해 보너스가 발동되는 HP 기준치를 90%에서 70%로 낮춥니다.\n\n자세한 내용은 개발자 블로그를 참고해 주세요 >>> [개발자 블로그 | 12월 전투 밸런스 조정](https://www.oncehuman.game/news/devBlog/20261225/40781_1324027.html)",
+   "engine": "deepl",
+   "images": [
+    "media/1587767381613092996_0.png"
+   ],
+   "link": "https://discord.com/channels/1564256947404800130/1580240732948799658/1587767381613092996"
+  },
+  {
    "id": "1587064920263106622",
    "category": "업데이트",
    "channel": "원스휴먼-업데이트",
